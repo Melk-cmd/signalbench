@@ -38,7 +38,7 @@ MODELES_COMPARES = {
 # volontairement DIFFÉRENTE des modèles comparés (évite qu'un modèle soit avantagé
 # sur des textes qu'il a lui-même écrits).
 MODELE_GENERATEUR = "qwen3.5:9b"      # rapide : produit des milliers de messages
-MODELE_JUGE = "qwen3.6:27b"           # plus gros : plus fiable pour noter
+#MODELE_JUGE = "qwen3.6:27b"           # plus gros : plus fiable pour noter
 
 # Modèle entraîné par l'équipe : CamemBERT, le BERT français
 MODELE_CAMEMBERT = "almanach/camembert-base"

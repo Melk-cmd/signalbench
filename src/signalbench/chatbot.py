@@ -136,7 +136,7 @@ def lire_cle_openrouter() -> str | None:
 
 def appeler_llm(modele: str, system: str, message: str, fournisseur: str = "ollama",
                 temperature: float = 0.0, max_tokens: int = 2000, essais: int = 3,
-                timeout: int = 600) -> dict:
+                timeout: int = 600, reflexion: bool = True) -> dict:
     """Envoie la consigne et le message au LLM. Renvoie le texte, les tokens et la latence.
 
     max_tokens est large (2000) car les modèles de raisonnement (gpt-oss) « réfléchissent »
@@ -150,6 +150,10 @@ def appeler_llm(modele: str, system: str, message: str, fournisseur: str = "olla
         "temperature": temperature,      # 0 : réponses stables, indispensable pour comparer
         "max_tokens": max_tokens,
     }
+    if not reflexion:
+        payload["reasoning_effort"] = "none"     # désactive la phase de réflexion (modèles de raisonnement)
+
+    
     if fournisseur == "openrouter":
         cle = lire_cle_openrouter()
         if not cle:
